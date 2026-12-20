@@ -1,2 +1,2 @@
-Eine Arch Linux Hyprland basierte Finanzen app um alles im überblick zur haben. In Theorie kann man auch auf Windows und Mac es nutzen. 
-Und wenn deer download trotydeem nicht geht dann öffne es einfach über den Browser. 
+A finance app based on Arch Linux and Hyprland, designed to help you keep track of everything. In theory, it can also be used on Windows and Mac. 
+And if the download still doesn't work, simply open it via your browser.
