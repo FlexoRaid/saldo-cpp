@@ -1,0 +1,10 @@
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+saldo
+saldo-cpp
+saldo.json
+*.user
+.DS_Store

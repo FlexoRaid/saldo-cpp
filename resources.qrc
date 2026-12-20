@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/">
+    <file>resources/saldo.html</file>
+  </qresource>
+</RCC>

@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saldo – Finanzen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #e4e5e4;
+  --card: rgba(255, 255, 255, .55);
+  --solid: #eef0ef;
+  --pop: #f4f6f5;
+  --line: rgba(0, 0, 0, .09);
+  --ink: #16201c;
+  --mute: #6b7571;
+  --brand: #1f4a3d;
+  --brand2: #2f7a63;
+  --neg: #c4573a;
+  --side: rgba(255, 255, 255, .4);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141917;
+    --card: rgba(255, 255, 255, .06);
+    --solid: #1b221f;
+    --pop: #1d2522;
+    --line: rgba(255, 255, 255, .1);
+    --ink: #e8eeea;
+    --mute: #8e9a95;
+    --brand: #2f7a63;
+    --brand2: #4fb08f;
+    --neg: #e2795c;
+    --side: rgba(255, 255, 255, .04);
+  }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+}
+h1, h2, h3, .big {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+aside {
+  width: 246px;
+  flex: none;
+  border-right: 1px solid var(--line);
+  background: var(--side);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.logo i {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: normal 18px "Instrument Serif", serif;
+}
+.logo b {
+  font: 22px "Instrument Serif", serif;
+  font-weight: 400;
+  display: block;
+  line-height: 1;
+}
+.logo small {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: var(--mute);
+}
+nav button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  color: var(--mute);
+  cursor: pointer;
+  margin-bottom: 4px;
+  text-align: left;
+}
+nav button.on {
+  background: var(--line);
+  color: var(--brand2);
+  font-weight: 500;
+}
+nav button:hover {
+  color: var(--ink);
+}
+.user {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 12px;
+  color: var(--mute);
+  word-break: break-all;
+}
+main {
+  flex: 1;
+  padding: 36px 40px 60px;
+  max-width: 1200px;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.head small {
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+.head h1 {
+  font-size: 38px;
+  line-height: 1.1;
+}
+.head p {
+  color: var(--mute);
+}
+.btn {
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 99px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background .18s ease, transform .14s ease;
+}
+.btn:hover {
+  background: var(--brand2);
+}
+.btn:active {
+  transform: scale(.98);
+}
+.btn.danger {
+  background: var(--neg);
+}
+.btn.danger:hover {
+  filter: brightness(1.08);
+}
+.ghost {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.ghost:hover {
+  background: var(--line);
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.kpi small {
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+.kpi .big {
+  font-size: 34px;
+  line-height: 1.2;
+}
+.kpi.dark {
+  background: var(--brand);
+  color: #fff;
+  border-color: transparent;
+}
+.kpi.dark small {
+  color: #cfe3da;
+}
+.sub {
+  font-size: 12px;
+  color: var(--mute);
+}
+.dark .sub {
+  color: #cfe3da;
+}
+.ct {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.ct h3 {
+  font-size: 20px;
+}
+.ct span, .ct a {
+  font-size: 12px;
+  color: var(--mute);
+  cursor: pointer;
+}
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+svg text {
+  fill: var(--mute);
+  font-size: 11px;
+}
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  color: var(--mute);
+}
+.empty h3 {
+  color: var(--ink);
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child {
+  border: 0;
+}
+.av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--mute);
+  flex: none;
+}
+.row .t {
+  flex: 1;
+  min-width: 0;
+}
+.row .t b {
+  font-weight: 500;
+  display: block;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex: none;
+}
+.amt {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pos {
+  color: var(--brand2);
+}
+.neg {
+  color: var(--neg);
+}
+.x {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color .15s ease, background .15s ease;
+}
+.x:hover {
+  color: var(--neg);
+  background: var(--line);
+}
+.bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pill {
+  position: relative;
+  display: inline-flex;
+  background: var(--line);
+  border-radius: 99px;
+  padding: 3px;
+  isolation: isolate;
+}
+.pill .thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 0;
+  border-radius: 99px;
+  background: var(--solid);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  transition: transform .34s cubic-bezier(.22, 1.18, .36, 1), width .34s cubic-bezier(.22, 1.18, .36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+.pill button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  padding: 6px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  color: var(--mute);
+  transition: color .2s ease;
+  white-space: nowrap;
+}
+.pill button.on {
+  color: var(--ink);
+  font-weight: 500;
+}
+.bar input {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 14px;
+  flex: 1;
+  min-width: 140px;
+}
+.dd {
+  position: relative;
+  display: block;
+}
+.bar .dd {
+  display: inline-block;
+}
+.dd-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease;
+}
+dialog .dd-btn {
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--card);
+}
+.dd-btn:hover {
+  border-color: var(--brand2);
+}
+.dd-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--mute);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.dd.open .dd-btn svg {
+  transform: rotate(180deg);
+}
+.dd-menu {
+  position: fixed;
+  min-width: max(220px, var(--dd-w, 220px));
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--pop);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .24);
+  z-index: 99999;
+  opacity: 0;
+  transform: translateY(-4px) scale(.98);
+  pointer-events: none;
+  transition: opacity .15s ease, transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+.dd-menu.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.dd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 0;
+  background: none;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  transition: background .14s ease, color .14s ease;
+}
+.dd-item > span:first-child {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.dd-meta {
+  font-size: 11px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.dd-item:hover {
+  background: var(--line);
+}
+.dd-item.on {
+  background: color-mix(in srgb, var(--brand2) 16%, transparent);
+  color: var(--brand2);
+  font-weight: 500;
+}
+.dd-item.on .dd-meta {
+  color: var(--brand2);
+}
+.date-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease;
+}
+.date-btn:hover {
+  border-color: var(--brand2);
+}
+.date-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--mute);
+}
+.cal-pop {
+  position: fixed;
+  width: 296px;
+  background: var(--pop);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .26);
+  z-index: 99999;
+  opacity: 0;
+  transform: translateY(-4px) scale(.98);
+  pointer-events: none;
+  transition: opacity .15s ease, transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+.cal-pop.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-head b {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+.cal-nav {
+  display: flex;
+  gap: 4px;
+}
+.cal-nav button {
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.cal-nav button:hover {
+  border-color: var(--brand2);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+.cal-dow {
+  font-size: 11px;
+  color: var(--mute);
+  padding: 4px 0;
+}
+.cal-day {
+  height: 34px;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background .14s ease, color .14s ease;
+}
+.cal-day:hover {
+  background: var(--line);
+}
+.cal-day.muted {
+  color: var(--mute);
+  opacity: .45;
+}
+.cal-day.today {
+  box-shadow: inset 0 0 0 1px var(--brand2);
+}
+.cal-day.sel {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 500;
+}
+.cal-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.cal-foot button {
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--brand2);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.cal-foot button:hover {
+  background: var(--line);
+}
+.sum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 16px;
+  padding: 0;
+}
+.sum div {
+  padding: 16px 20px;
+  border-right: 1px solid var(--line);
+}
+.sum div:last-child {
+  border: 0;
+}
+.sum small {
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+.sum .big {
+  font-size: 26px;
+  display: block;
+}
+.list {
+  padding: 0;
+  overflow: hidden;
+}
+.day-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  background: var(--line);
+  font-size: 12px;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
+}
+.day-hdr b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.note h3 {
+  font-size: 20px;
+  margin: 6px 0;
+}
+.note p {
+  white-space: pre-wrap;
+  color: var(--mute);
+  margin-bottom: 12px;
+}
+.tag {
+  font-size: 11px;
+  background: var(--line);
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+.prog {
+  height: 8px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--brand2);
+  border-radius: 9px;
+}
+.goals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px;
+  background: var(--solid);
+  color: var(--ink);
+  width: min(440px, 92vw);
+  margin: auto;
+  overflow: visible;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+  opacity: 0;
+  transform: translateY(10px) scale(.97);
+  transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1, .36, 1);
+}
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, .42);
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+dialog p.confirm-msg {
+  color: var(--mute);
+  line-height: 1.55;
+  margin-top: 4px;
+}
+dialog label {
+  display: block;
+  font-size: 12px;
+  color: var(--mute);
+  margin: 12px 0 5px;
+}
+dialog input, dialog textarea {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+dialog textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+:focus-visible {
+  outline: 2px solid var(--brand2);
+  outline-offset: 2px;
+}
+@media (max-width: 860px) {
+  body {
+    flex-direction: column;
+  }
+  aside {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px;
+    overflow-x: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    margin: 0 10px 0 0;
+  }
+  .logo div, .user {
+    display: none;
+  }
+  nav {
+    display: flex;
+  }
+  nav button {
+    width: auto;
+    white-space: nowrap;
+  }
+  main {
+    padding: 22px 16px;
+  }
+  .grid3, .grid2 {
+    grid-template-columns: 1fr;
+  }
+  .head h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><i>S</i><div><b>Saldo</b><small>FINANZEN</small></div></div>
+  <nav id="nav">
+    <button data-v="home">▦ Übersicht</button>
+    <button data-v="tx">⇄ Buchungen</button>
+    <button data-v="notes">✎ Notizen</button>
+    <button data-v="goals">◎ Sparziele</button>
+  </nav>
+  <div class="user" id="storage-info">Lokal gespeichert im Browser.</div>
+</aside>
+<main id="main"></main>
+
+<dialog id="dlg"></dialog>
+<div class="dd-menu" id="dd-portal" role="listbox"></div>
+<div class="cal-pop" id="cal-portal" role="dialog" aria-label="Datum wählen"></div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+const KEY = 'saldo-v1';
+let S = { tx: [], notes: [], goals: [], name: '' };
+let nativeStorage = null;
+
+const save = () => {
+  const payload = JSON.stringify(S);
+  try { localStorage.setItem(KEY, payload); } catch (e) {}
+  if (nativeStorage) {
+    nativeStorage.saveData(payload);
+  }
+};
+
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const CATS = { Gehalt: '#2f7a63', Lebensmittel: '#c4573a', Wohnen: '#5b7fa6', Mobilität: '#d19a3a', Freizeit: '#8a6bb0', Gesundheit: '#4aa3a0', Shopping: '#b5547c', Sonstiges: '#8c8f8d' };
+const eur = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const mk = d => d.slice(0, 7);
+const MN = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+const MNFULL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const fmtD = d => d.split('-').reverse().join('.');
+const shift = (m, k) => { let [y, mo] = m.split('-').map(Number); const d = new Date(y, mo - 1 + k, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const sum = (m, t) => S.tx.filter(x => mk(x.date) === m && x.type === t).reduce((a, x) => a + x.amount, 0);
+const carryOver = m => S.tx.filter(x => mk(x.date) < m).reduce((a, x) => a + (x.type === 'in' ? x.amount : -x.amount), 0);
+let view = 'home', curM = mk(today()), filt = 'all', cat = '', q = '', nf = 'all';
+
+const chevronSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+const calSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+
+function dropdown(id, name, value, items, placeholder) {
+  const cur = items.find(i => i.value === value) || items[0];
+  const label = cur ? cur.label : placeholder;
+  const dot = cur && cur.color ? `<i class="dot" style="background:${cur.color}"></i>` : '';
+  return `<div class="dd" data-dd="${id}">
+    <input type="hidden" name="${esc(name)}" value="${esc(value)}">
+    <button type="button" class="dd-btn" aria-expanded="false">
+      <span style="display:flex;align-items:center;min-width:0">${dot}<span>${esc(label)}</span></span>
+      ${chevronSvg}
+    </button>
+  </div>`;
+}
+
+const dlg = document.getElementById('dlg');
+const portal = document.getElementById('dd-portal');
+const calPortal = document.getElementById('cal-portal');
+let activeDd = null;
+let activeDdMeta = null;
+let activeCalBtn = null;
+let calViewYM = mk(today());
+let ddRegistry = {};
+
+function mountPopups() {
+  const target = dlg.open ? dlg : document.body;
+  if (portal.parentElement !== target) target.appendChild(portal);
+  if (calPortal.parentElement !== target) target.appendChild(calPortal);
+}
+
+function positionBelow(el, btn, width, height) {
+  const dlgRect = dlg.open ? dlg.getBoundingClientRect() : { left: 0, top: 0 };
+  const rect = btn.getBoundingClientRect();
+  const relLeft = rect.left - dlgRect.left;
+  const relTop = rect.bottom - dlgRect.top + 6;
+  const maxLeft = (dlg.open ? dlgRect.right : window.innerWidth) - width - 12 - dlgRect.left;
+  const left = Math.min(maxLeft, Math.max(12 - dlgRect.left, relLeft));
+  const belowSpace = window.innerHeight - rect.bottom - 12;
+  const top = belowSpace >= Math.min(height, 170)
+    ? relTop
+    : Math.max(12 - dlgRect.top, rect.top - dlgRect.top - height - 6);
+  el.style.left = left + 'px';
+  el.style.top = top + 'px';
+}
+
+function closeDropdown() {
+  if (activeDd) {
+    activeDd.classList.remove('open');
+    const btn = activeDd.querySelector('.dd-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    activeDd = null;
+  }
+  activeDdMeta = null;
+  portal.classList.remove('open');
+}
+
+function closeCalendar() {
+  activeCalBtn = null;
+  calPortal.classList.remove('open');
+}
+
+function closePopups() {
+  closeDropdown();
+  closeCalendar();
+  mountPopups();
+}
+
+function repositionPopups() {
+  if (activeDd && activeDdMeta) {
+    const btn = activeDd.querySelector('.dd-btn');
+    if (!btn) return closeDropdown();
+    const rect = btn.getBoundingClientRect();
+    const outOfView = rect.bottom < 0 || rect.top > window.innerHeight || rect.right < 0 || rect.left > window.innerWidth;
+    if (outOfView) return closeDropdown();
+    positionBelow(portal, btn, activeDdMeta.menuW, activeDdMeta.menuH);
+  }
+  if (activeCalBtn) {
+    const rect = activeCalBtn.getBoundingClientRect();
+    const outOfView = rect.bottom < 0 || rect.top > window.innerHeight || rect.right < 0 || rect.left > window.innerWidth;
+    if (outOfView) return closeCalendar();
+    positionBelow(calPortal, activeCalBtn, 296, 315);
+  }
+}
+
+function openDropdown(ddEl) {
+  const id = ddEl.dataset.dd;
+  const cfg = ddRegistry[id];
+  if (!cfg) return;
+  if (activeDd === ddEl) {
+    closeDropdown();
+    return;
+  }
+  closePopups();
+  mountPopups();
+  activeDd = ddEl;
+  ddEl.classList.add('open');
+  const btn = ddEl.querySelector('.dd-btn');
+  btn.setAttribute('aria-expanded', 'true');
+  const rect = btn.getBoundingClientRect();
+
+  portal.innerHTML = cfg.items.map(it => {
+    const on = it.value === cfg.value ? 'on' : '';
+    const dot = it.color ? `<i class="dot" style="background:${it.color}"></i>` : '';
+    const meta = it.meta ? `<span class="dd-meta">${esc(it.meta)}</span>` : '';
+    return `<button type="button" class="dd-item ${on}" data-val="${esc(it.value)}"><span>${dot}<span>${esc(it.label)}</span></span>${meta}</button>`;
+  }).join('');
+
+  const menuW = Math.max(id === 'filterMonth' ? 250 : 180, rect.width);
+  const menuH = Math.min(360, cfg.items.length * 38 + 10);
+  activeDdMeta = { menuW, menuH };
+  portal.style.setProperty('--dd-w', rect.width + 'px');
+  positionBelow(portal, btn, menuW, menuH);
+  requestAnimationFrame(() => portal.classList.add('open'));
+}
+
+function renderCalendar() {
+  const [y, mo] = calViewYM.split('-').map(Number);
+  const firstDay = new Date(y, mo - 1, 1);
+  const startOffset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(y, mo, 0).getDate();
+  const prevDays = new Date(y, mo - 1, 0).getDate();
+  const hidden = dlg.querySelector('input[name="date"]');
+  const selected = hidden ? hidden.value : today();
+  const nowStr = today();
+
+  const dows = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+  let cells = '';
+  for (let i = startOffset - 1; i >= 0; i--) {
+    const ym = shift(calViewYM, -1);
+    const d = prevDays - i;
+    const ds = `${ym}-${String(d).padStart(2, '0')}`;
+    cells += `<button type="button" class="cal-day muted" data-date="${ds}">${d}</button>`;
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const cls = ['cal-day'];
+    if (ds === nowStr) cls.push('today');
+    if (ds === selected) cls.push('sel');
+    cells += `<button type="button" class="${cls.join(' ')}" data-date="${ds}">${d}</button>`;
+  }
+  const used = startOffset + daysInMonth;
+  const tail = (7 - (used % 7)) % 7;
+  for (let d = 1; d <= tail; d++) {
+    const ym = shift(calViewYM, 1);
+    const ds = `${ym}-${String(d).padStart(2, '0')}`;
+    cells += `<button type="button" class="cal-day muted" data-date="${ds}">${d}</button>`;
+  }
+
+  calPortal.innerHTML = `<div class="cal-head">
+    <b>${MNFULL[mo - 1]} ${y}</b>
+    <div class="cal-nav">
+      <button type="button" data-cshift="-1" aria-label="Voriger Monat">‹</button>
+      <button type="button" data-cshift="1" aria-label="Nächster Monat">›</button>
+    </div>
+  </div>
+  <div class="cal-grid">${dows}${cells}</div>
+  <div class="cal-foot">
+    <button type="button" data-ctoday="1">Heute</button>
+    <button type="button" data-cclose="1">Schließen</button>
+  </div>`;
+}
+
+function openCalendar(btn) {
+  if (activeCalBtn === btn) {
+    closeCalendar();
+    return;
+  }
+  closePopups();
+  mountPopups();
+  activeCalBtn = btn;
+  const hidden = dlg.querySelector('input[name="date"]');
+  calViewYM = (hidden && hidden.value ? hidden.value : today()).slice(0, 7);
+  renderCalendar();
+  positionBelow(calPortal, btn, 296, 315);
+  requestAnimationFrame(() => calPortal.classList.add('open'));
+}
+
+portal.addEventListener('click', e => {
+  e.stopPropagation();
+  const item = e.target.closest('.dd-item');
+  if (!item || !activeDd) return;
+  const id = activeDd.dataset.dd;
+  const cfg = ddRegistry[id];
+  const val = item.dataset.val;
+  cfg.value = val;
+  const hidden = activeDd.querySelector('input[type="hidden"]');
+  if (hidden) hidden.value = val;
+  const chosen = cfg.items.find(i => i.value === val);
+  const btnSpan = activeDd.querySelector('.dd-btn > span');
+  if (btnSpan && chosen) {
+    const dot = chosen.color ? `<i class="dot" style="background:${chosen.color}"></i>` : '';
+    btnSpan.innerHTML = `${dot}<span>${esc(chosen.label)}</span>`;
+  }
+  closeDropdown();
+  if (cfg.onChange) cfg.onChange(val);
+});
+
+calPortal.addEventListener('click', e => {
+  e.stopPropagation();
+  const shiftBtn = e.target.closest('[data-cshift]');
+  if (shiftBtn) {
+    calViewYM = shift(calViewYM, +shiftBtn.dataset.cshift);
+    renderCalendar();
+    return;
+  }
+  const dayBtn = e.target.closest('[data-date]');
+  if (dayBtn) {
+    const val = dayBtn.dataset.date;
+    const hidden = dlg.querySelector('input[name="date"]');
+    const label = dlg.querySelector('[data-date-label]');
+    if (hidden) hidden.value = val;
+    if (label) label.textContent = fmtD(val);
+    closeCalendar();
+    return;
+  }
+  if (e.target.closest('[data-ctoday]')) {
+    const val = today();
+    const hidden = dlg.querySelector('input[name="date"]');
+    const label = dlg.querySelector('[data-date-label]');
+    if (hidden) hidden.value = val;
+    if (label) label.textContent = fmtD(val);
+    calViewYM = val.slice(0, 7);
+    closeCalendar();
+    return;
+  }
+  if (e.target.closest('[data-cclose]')) {
+    closeCalendar();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('#dd-portal, #cal-portal')) return;
+  const dateBtn = e.target.closest('[data-date-trigger]');
+  if (dateBtn) {
+    openCalendar(dateBtn);
+    return;
+  }
+  const ddBtn = e.target.closest('.dd-btn');
+  if (ddBtn) {
+    const ddEl = ddBtn.closest('.dd');
+    if (ddEl && ddEl.closest('dialog') === null && dlg.open) return;
+    openDropdown(ddEl);
+    return;
+  }
+  closePopups();
+});
+
+dlg.addEventListener('close', () => {
+  closePopups();
+});
+
+window.addEventListener('scroll', e => {
+  if (e.target && (e.target.closest && e.target.closest('#dd-portal, #cal-portal'))) return;
+  repositionPopups();
+}, true);
+window.addEventListener('resize', repositionPopups);
+
+function syncPills() {
+  document.querySelectorAll('.pill').forEach(pill => {
+    let thumb = pill.querySelector('.thumb');
+    if (!thumb) {
+      thumb = document.createElement('i');
+      thumb.className = 'thumb';
+      pill.prepend(thumb);
+    }
+    const active = pill.querySelector('button.on');
+    if (!active) return;
+    thumb.style.width = active.offsetWidth + 'px';
+    thumb.style.transform = `translateX(${active.offsetLeft - 3}px)`;
+  });
+}
+
+function barChart() {
+  const ms = [...Array(6)].map((_, i) => shift(mk(today()), i - 5));
+  const data = ms.map(m => [sum(m, 'in'), sum(m, 'out')]);
+  const max = Math.max(50, ...data.flat());
+  const top = Math.ceil(max / 50) * 50;
+  const W = 620, H = 220, L = 48, B = 28, ch = H - B - 10, bw = 16;
+  let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Einnahmen und Ausgaben der letzten 6 Monate">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = 10 + ch - ch * i / 4;
+    o += `<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${L - 8}" y="${y + 4}" text-anchor="end">${Math.round(top * i / 4)} €</text>`;
+  }
+  const step = (W - L) / 6;
+  data.forEach((d, i) => {
+    const cx = L + step * i + step / 2;
+    [[d[0], 'var(--brand2)', -bw - 2], [d[1], 'var(--neg)', 2]].forEach(([v, c, dx]) => {
+      const h = ch * v / top;
+      o += `<rect x="${cx + dx}" y="${10 + ch - h}" width="${bw}" height="${h}" rx="5" fill="${c}"><title>${eur(v)}</title></rect>`;
+    });
+    o += `<text x="${cx}" y="${H - 6}" text-anchor="middle">${MN[+ms[i].slice(5) - 1]}</text>`;
+  });
+  return o + '</svg>';
+}
+
+function lineChart() {
+  const [y, mo] = curM.split('-').map(Number);
+  const days = new Date(y, mo, 0).getDate();
+  const v = Array(days).fill(0);
+  S.tx.filter(x => mk(x.date) === curM && x.type === 'out').forEach(x => v[+x.date.slice(8) - 1] += x.amount);
+  const top = Math.max(4, Math.ceil(Math.max(...v) / 4) * 4);
+  const W = 620, H = 200, L = 48, B = 26, ch = H - B - 10, cw = W - L - 8;
+  let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tägliche Ausgaben">`;
+  for (let i = 0; i <= 4; i++) {
+    const yy = 10 + ch - ch * i / 4;
+    o += `<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${Math.round(top * i / 4)} €</text>`;
+  }
+  const px = i => L + cw * i / (days - 1), py = a => 10 + ch - ch * a / top;
+  const pts = v.map((a, i) => px(i) + ',' + py(a)).join(' ');
+  o += `<polygon points="${L},${10 + ch} ${pts} ${px(days - 1)},${10 + ch}" fill="var(--neg)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--neg)" stroke-width="2" stroke-linejoin="round"/>`;
+  for (let d = 1; d <= days; d += 5) o += `<text x="${px(d - 1)}" y="${H - 6}" text-anchor="middle">${d}</text>`;
+  return o + '</svg>';
+}
+
+function donut() {
+  const by = {};
+  S.tx.filter(x => mk(x.date) === mk(today()) && x.type === 'out').forEach(x => by[x.cat] = (by[x.cat] || 0) + x.amount);
+  const e = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  const tot = e.reduce((a, x) => a + x[1], 0);
+  if (!tot) return '<div class="empty" style="padding:60px 10px">Noch keine Ausgaben in diesem Monat</div>';
+  let a = 0, r = 60, c = 2 * Math.PI * r, o = `<svg viewBox="0 0 160 160" style="max-width:170px;margin:0 auto 12px" role="img" aria-label="Ausgaben nach Kategorie"><g transform="rotate(-90 80 80)">`;
+  e.forEach(([k, v]) => {
+    const l = c * v / tot;
+    o += `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${CATS[k] || '#888'}" stroke-width="22" stroke-dasharray="${l} ${c - l}" stroke-dashoffset="${-a}"/>`;
+    a += l;
+  });
+  o += `</g><text x="80" y="84" text-anchor="middle" style="font-size:14px;fill:var(--ink)">${eur(tot)}</text></svg>`;
+  return o + e.map(([k, v]) => `<div class="sub" style="display:flex;justify-content:space-between;margin:3px 0"><span><i class="dot" style="background:${CATS[k] || '#888'}"></i>${esc(k)}</span><span>${eur(v)}</span></div>`).join('');
+}
+
+const txRow = (x, del) => `<div class="row"><div class="av">${esc(x.title.slice(0, 2).toUpperCase())}</div><div class="t"><b>${esc(x.title)}</b><span class="sub"><i class="dot" style="background:${CATS[x.cat] || '#888'}"></i>${esc(x.cat)} · ${fmtD(x.date)}</span></div><span class="amt ${x.type === 'in' ? 'pos' : 'neg'}">${x.type === 'in' ? '+' : '−'} ${eur(x.amount)}</span>${del ? `<button class="x" data-del="${x.id}" aria-label="Buchung löschen">×</button>` : ''}</div>`;
+const head = (k, t, p, btn) => `<div class="head"><div><small>${k}</small><h1>${t}</h1>${p ? `<p>${p}</p>` : ''}</div>${btn || ''}</div>`;
+
+function home() {
+  const m = mk(today()), i = sum(m, 'in'), o = sum(m, 'out'), pm = shift(m, -1);
+  const co = carryOver(m);
+  const totalRem = (i - o) + co;
+  const rate = i ? Math.max(0, Math.round((i - o) / i * 100)) : 0;
+  const h = new Date().getHours(), g = h < 11 ? 'Guten Morgen Jonatan!' : h < 18 ? 'Guten Tag Jonatan!' : 'Guten Abend Jonatan!';
+  const recent = [...S.tx].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  const coText = co === 0
+    ? `${rate} % Sparquote`
+    : `${rate} % Sparquote · inkl. ${co >= 0 ? 'Übertrag' : 'Schulden'} ${co >= 0 ? '+' : '−'} ${eur(Math.abs(co))}`;
+  return head(MN[+m.slice(5) - 1].toUpperCase() + ' ' + m.slice(0, 4), `${g}${S.name ? ', ' + esc(S.name) : ''}`, '', '<button class="btn" data-new="tx">+ Buchung erfassen</button>') +
+  `<div class="grid3">
+    <div class="card kpi"><small>Einnahmen</small><div class="big">${eur(i)}</div><div class="sub">Vormonat ${eur(sum(pm, 'in'))}</div></div>
+    <div class="card kpi"><small>Ausgaben</small><div class="big">${eur(o)}</div><div class="sub">Vormonat ${eur(sum(pm, 'out'))}</div></div>
+    <div class="card kpi dark"><small>Übrig</small><div class="big">${eur(totalRem)}</div><div class="sub">${coText}</div></div></div>
+  <div class="grid2"><div class="card"><div class="ct"><h3>Einnahmen &amp; Ausgaben</h3><span>letzte 6 Monate</span></div>${barChart()}</div>
+    <div class="card"><div class="ct"><h3>Nach Kategorie</h3></div>${donut()}</div></div>
+  <div class="grid2"><div class="card"><div class="ct"><h3>Tägliche Ausgaben</h3><span>${MN[+curM.slice(5) - 1]} ${curM.slice(0, 4)}</span></div>${lineChart()}</div>
+    <div class="card"><div class="ct"><h3>Sparziele</h3><a data-go="goals">Verwalten</a></div>${S.goals.length ? S.goals.slice(0, 3).map(goalMini).join('') : '<div class="empty">Noch kein Ziel angelegt. Leg eines an, um gezielt auf etwas hinzusparen.</div>'}</div></div>
+  <div class="card list"><div class="ct" style="padding:18px 18px 0"><h3>Letzte Buchungen</h3><a data-go="tx">Alle ansehen</a></div>${recent.length ? recent.map(x => txRow(x)).join('') : '<div class="empty" style="margin:0 18px 18px">Noch keine Buchungen.</div>'}</div>`;
+}
+
+const goalMini = g => {
+  const p = Math.min(100, g.saved / g.target * 100);
+  return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><b style="font-weight:500">${esc(g.name)}</b><span class="sub">${Math.round(p)} %</span></div><div class="prog"><i style="width:${p}%"></i></div><span class="sub">${eur(g.saved)} von ${eur(g.target)}</span></div>`;
+};
+
+function monthItems() {
+  const anchor = curM > mk(today()) ? curM : mk(today());
+  const out = [];
+  for (let k = 0; k >= -11; k--) {
+    const ym = shift(anchor, k);
+    const [y, mo] = ym.split('-').map(Number);
+    const mTx = S.tx.filter(x => mk(x.date) === ym);
+    const mIn = mTx.filter(x => x.type === 'in').reduce((a, x) => a + x.amount, 0);
+    const mOut = mTx.filter(x => x.type === 'out').reduce((a, x) => a + x.amount, 0);
+    const co = carryOver(ym);
+    const saldo = (mIn - mOut) + co;
+    const meta = mTx.length || co !== 0
+      ? `${mTx.length} · ${saldo >= 0 ? '+' : '−'} ${eur(Math.abs(saldo))}`
+      : 'keine Buchungen';
+    out.push({
+      value: ym,
+      label: `${MN[mo - 1]} ${String(y).slice(2)}`,
+      meta,
+      color: (mTx.length || co !== 0) ? (saldo >= 0 ? 'var(--brand2)' : 'var(--neg)') : 'var(--mute)'
+    });
+  }
+  return out;
+}
+
+function groupedTxRows(list) {
+  const byDay = new Map();
+  list.forEach(x => {
+    if (!byDay.has(x.date)) byDay.set(x.date, []);
+    byDay.get(x.date).push(x);
+  });
+  return [...byDay.entries()].map(([day, items]) => {
+    const dayNet = items.reduce((a, x) => a + (x.type === 'in' ? x.amount : -x.amount), 0);
+    return `<div class="day-hdr"><b>${fmtD(day)}</b><span class="amt ${dayNet >= 0 ? 'pos' : 'neg'}">${dayNet >= 0 ? '+' : '−'} ${eur(Math.abs(dayNet))}</span></div>` +
+      items.map(x => txRow(x, 1)).join('');
+  }).join('');
+}
+
+function tx() {
+  const list = S.tx.filter(x => mk(x.date) === curM && (filt === 'all' || x.type === filt) && (!cat || x.cat === cat) && (!q || (x.title + x.cat).toLowerCase().includes(q.toLowerCase()))).sort((a, b) => b.date.localeCompare(a.date));
+  const i = sum(curM, 'in'), o = sum(curM, 'out');
+  const co = carryOver(curM);
+  const totalSaldo = (i - o) + co;
+  const mItems = monthItems();
+  const catItems = [{ value: '', label: 'Alle Kategorien' }, ...Object.entries(CATS).map(([k, color]) => ({ value: k, label: k, color }))];
+  ddRegistry.filterMonth = {
+    value: curM,
+    items: mItems,
+    onChange: val => { curM = val; render(); }
+  };
+  ddRegistry.filterCat = {
+    value: cat,
+    items: catItems,
+    onChange: val => { cat = val; render(); }
+  };
+  return head('BUCHUNGEN', 'Deine Ausgaben', 'Alles, was rein- und rausgeht. Filtere nach Monat, Art oder Kategorie.', '<button class="btn" data-new="tx">+ Neue Buchung</button>') +
+  `<div class="bar">
+   ${dropdown('filterMonth', 'month', curM, mItems, 'Monat wählen')}
+   <div class="pill">${[['all', 'Alle'], ['out', 'Ausgaben'], ['in', 'Einnahmen']].map(([k, l]) => `<button data-f="${k}" class="${filt === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+   ${dropdown('filterCat', 'cat', cat, catItems, 'Alle Kategorien')}
+   <input id="q" placeholder="Suchen…" value="${esc(q)}" aria-label="Suchen"></div>
+  <div class="card sum"><div><small>Einnahmen</small><span class="big pos">${eur(i)}</span></div><div><small>Ausgaben</small><span class="big">${eur(o)}</span></div><div><small>Saldo</small><span class="big ${totalSaldo < 0 ? 'neg' : ''}">${eur(totalSaldo)}</span><span class="sub">Übertrag: ${co >= 0 ? '+' : '−'} ${eur(Math.abs(co))}</span></div></div>
+  <div class="card list">${list.length ? groupedTxRows(list) : '<div class="empty" style="margin:18px">Keine Buchungen für diese Auswahl.</div>'}</div>`;
+}
+
+function notes() {
+  const l = S.notes.filter(n => nf === 'all' || n.kind === nf).sort((a, b) => b.ts - a.ts);
+  return head('NOTIZEN &amp; PLÄNE', 'Was du dir vornimmst', 'Halte Gedanken, Sparpläne und Ziele fest – alles bleibt gespeichert.', '<button class="btn" data-new="note">+ Neuer Eintrag</button>') +
+  `<div class="bar"><div class="pill">${[['all', 'Alle'], ['Notiz', 'Notizen'], ['Plan', 'Pläne']].map(([k, t]) => `<button data-nf="${k}" class="${nf === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>` +
+  (l.length ? `<div class="notes">${l.map(n => `<div class="card note"><span class="tag">${n.kind}</span><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><div style="display:flex;justify-content:space-between"><span class="sub">${new Date(n.ts).toLocaleDateString('de-DE')}</span><span><button class="x" data-edit="${n.id}" aria-label="Bearbeiten">✎</button><button class="x" data-deln="${n.id}" aria-label="Löschen">×</button></span></div></div>`).join('')}</div>` :
+  `<div class="empty card"><h3>Noch keine Einträge</h3><p>Schreib auf, was du ändern willst – ein Plan für den nächsten Monat ist ein guter Anfang.</p><br><button class="btn" data-new="note">+ Ersten Eintrag schreiben</button></div>`);
+}
+
+function goals() {
+  return head('SPARZIELE', 'Worauf du sparst', 'Setz dir Beträge und zahle ein, wann immer etwas übrig bleibt.', '<button class="btn" data-new="goal">+ Neues Ziel</button>') +
+  (S.goals.length ? `<div class="goals">${S.goals.map(g => `<div class="card">${goalMini(g)}<div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" data-dep="${g.id}">Einzahlen</button><button class="x" data-delg="${g.id}" aria-label="Ziel löschen">×</button></div></div>`).join('')}</div>` :
+  `<div class="empty card"><h3>Noch kein Sparziel</h3><p>Ein Notgroschen ist ein guter Anfang – leg dein erstes Ziel an.</p><br><button class="btn" data-new="goal">+ Ziel anlegen</button></div>`);
+}
+
+const V = { home, tx, notes, goals };
+function render() {
+  closePopups();
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  main.innerHTML = V[view]();
+  const s = document.getElementById('q');
+  if (s) s.oninput = e => { q = e.target.value; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(q.length, q.length); };
+  requestAnimationFrame(syncPills);
+}
+
+function open(html, onOk, okLabel = 'Speichern', okClass = 'btn') {
+  closePopups();
+  dlg.innerHTML = `<form method="dialog" id="f">${html}<div class="acts"><button type="button" class="ghost" id="dlg-cancel">Abbrechen</button><button class="${okClass}">${okLabel}</button></div></form>`;
+  dlg.showModal();
+  mountPopups();
+  document.getElementById('dlg-cancel').onclick = () => { closePopups(); dlg.close(); };
+  document.getElementById('f').onsubmit = e => {
+    e.preventDefault();
+    closePopups();
+    onOk(new FormData(e.target));
+    save();
+    dlg.close();
+    render();
+  };
+}
+function confirmDialog(title, msg, onConfirm) {
+  open(`<h2>${esc(title)}</h2><p class="confirm-msg">${esc(msg)}</p>`, onConfirm, 'Löschen', 'btn danger');
+}
+function newTx() {
+  const typeItems = [{ value: 'out', label: 'Ausgabe', color: 'var(--neg)' }, { value: 'in', label: 'Einnahme', color: 'var(--brand2)' }];
+  const catItems = Object.entries(CATS).map(([k, color]) => ({ value: k, label: k, color }));
+  const defDate = today();
+  ddRegistry.dlgType = { value: 'out', items: typeItems };
+  ddRegistry.dlgCat = { value: 'Gehalt', items: catItems };
+  open(`<h2>Neue Buchung</h2>
+    <label>Art</label>${dropdown('dlgType', 'type', 'out', typeItems, 'Ausgabe')}
+    <label>Titel</label><input name="title" required maxlength="60">
+    <label>Betrag (€)</label><input name="amount" type="number" step="0.01" min="0.01" required>
+    <label>Kategorie</label>${dropdown('dlgCat', 'cat', 'Gehalt', catItems, 'Gehalt')}
+    <label>Datum</label>
+    <input type="hidden" name="date" value="${defDate}">
+    <button type="button" class="date-btn" data-date-trigger="1"><span data-date-label>${fmtD(defDate)}</span>${calSvg}</button>`,
+    f => S.tx.push({ id: uid(), type: f.get('type'), title: f.get('title'), amount: +f.get('amount'), cat: f.get('cat'), date: f.get('date') }));
+}
+function newNote(n) {
+  const kindItems = [{ value: 'Notiz', label: 'Notiz' }, { value: 'Plan', label: 'Plan' }];
+  const curKind = n ? n.kind : 'Notiz';
+  ddRegistry.dlgKind = { value: curKind, items: kindItems };
+  open(`<h2>${n ? 'Eintrag bearbeiten' : 'Neuer Eintrag'}</h2>
+    <label>Art</label>${dropdown('dlgKind', 'kind', curKind, kindItems, 'Notiz')}
+    <label>Titel</label><input name="title" required maxlength="80" value="${n ? esc(n.title) : ''}">
+    <label>Text</label><textarea name="text">${n ? esc(n.text) : ''}</textarea>`,
+    f => { const d = { kind: f.get('kind'), title: f.get('title'), text: f.get('text') }; if (n) Object.assign(n, d, { ts: Date.now() }); else S.notes.push({ id: uid(), ts: Date.now(), ...d }); });
+}
+function newGoal() {
+  open(`<h2>Neues Sparziel</h2><label>Name</label><input name="name" required maxlength="50" placeholder="z. B. Notgroschen"><label>Zielbetrag (€)</label><input name="target" type="number" min="1" step="0.01" required><label>Schon gespart (€)</label><input name="saved" type="number" min="0" step="0.01" value="0">`,
+    f => S.goals.push({ id: uid(), name: f.get('name'), target: +f.get('target'), saved: +f.get('saved') || 0 }));
+}
+function deposit(g) {
+  open(`<h2>Einzahlen: ${esc(g.name)}</h2><label>Betrag (€)</label><input name="a" type="number" step="0.01" min="0.01" required>`, f => g.saved += +f.get('a'));
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('.dd, #dd-portal, #cal-portal, [data-date-trigger]')) return;
+  const t = e.target.closest('button,a');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.v) { view = d.v; render(); }
+  else if (d.go) { view = d.go; render(); }
+  else if (d.new === 'tx') newTx();
+  else if (d.new === 'note') newNote();
+  else if (d.new === 'goal') newGoal();
+  else if (d.f) { filt = d.f; render(); }
+  else if (d.nf) { nf = d.nf; render(); }
+  else if (d.del) { S.tx = S.tx.filter(x => x.id !== d.del); save(); render(); }
+  else if (d.deln) { confirmDialog('Eintrag löschen?', 'Dieser Eintrag wird dauerhaft entfernt.', () => { S.notes = S.notes.filter(x => x.id !== d.deln); }); }
+  else if (d.delg) { confirmDialog('Ziel löschen?', 'Dieses Sparziel wird dauerhaft entfernt.', () => { S.goals = S.goals.filter(x => x.id !== d.delg); }); }
+  else if (d.edit) newNote(S.notes.find(x => x.id === d.edit));
+  else if (d.dep) deposit(S.goals.find(x => x.id === d.dep));
+});
+
+function initStorage() {
+  if (window.qt && window.qt.webChannelTransport && typeof QWebChannel !== 'undefined') {
+    new QWebChannel(qt.webChannelTransport, channel => {
+      nativeStorage = channel.objects.saldoStorage;
+      nativeStorage.loadData(raw => {
+        try {
+          const parsed = JSON.parse(raw);
+          S = Object.assign(S, parsed);
+        } catch (e) {}
+        nativeStorage.storagePath(path => {
+          document.getElementById('storage-info').textContent = 'Gespeichert unter: ' + path;
+        });
+        render();
+      });
+    });
+    return;
+  }
+  try {
+    const r = localStorage.getItem(KEY);
+    if (r) S = Object.assign(S, JSON.parse(r));
+  } catch (e) {}
+  render();
+}
+
+initStorage();
+</script>
+</body>
+</html>
