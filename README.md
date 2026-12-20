@@ -1,1 +1,1 @@
-Eine Finanzen app um alles im überblick zur haben
+Eine Arch Linux Hyprland basierte Finanzen app um alles im überblick zur haben. In Theorie kann man auch auf Windows und Mac es nutzen
