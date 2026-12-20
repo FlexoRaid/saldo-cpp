@@ -67,7 +67,7 @@ int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
 
     QMainWindow window;
-    window.setWindowTitle(QStringLiteral("Saldo – Finanzen"));
+    window.setWindowTitle(QStringLiteral("Saldo – Finances"));
     window.resize(1280, 820);
 
     auto* view = new QWebEngineView(&window);
